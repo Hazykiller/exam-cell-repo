@@ -1,0 +1,10 @@
+/node_modules
+/frontend/node_modules
+/Backend/node_modules
+/.env
+/frontend/.env
+/Backend/.env
+/frontend/.gitignore
+/Backend/.gitignore
+/dist
+/build  

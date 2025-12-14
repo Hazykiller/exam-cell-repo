@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: exam-cell-db
+    environment:
+      POSTGRES_USER: postgres   #your db username
+      POSTGRES_PASSWORD: 123    #your db password
+      POSTGRES_DB: exam-cell    #your db name
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

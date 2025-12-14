@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// TEST
+model Test {
+  id        Int      @id @default(autoincrement())
+  name      String
+  rollNo    String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Test")
+}
+
+// STUDENT
+model Student {
+  student_id      BigInt   @id @default(autoincrement())
+  roll_no         String   @unique
+  prn_number      String   @unique
+  aadhar_id       String   @unique @db.Char(12)
+  abc_id          String?  @unique @db.Char(12)
+  surname         String
+  first_name      String
+  fathers_name    String
+  mothers_name    String
+  date_of_birth   DateTime @db.Date
+  gender          String?
+  student_phone   String   @unique @db.Char(10)
+  parent_phone    String   @unique @db.Char(10)
+  parent_email    String?
+  caste           String?
+  religion        String?
+  address         String   @db.Text
+  branch          String
+  semester        Int
+  division        String?
+  admission_year  Int
+  graduation_year Int
+  academic_year   String
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  marks           MarksMaster[]
+
+  @@map("student")
+}
+
+// SUBJECT
+model Subject {
+  subject_id       Int                 @id @default(autoincrement())
+  subject_code     String              @unique
+  subject_name     String
+  branch           String
+  semester         Int
+  components       SubjectComponent[]
+  marks            MarksMaster[]
+
+  @@map("subject")
+}
+
+// SUBJECT COMPONENTS (HEADS + SUBHEADS)
+model SubjectComponent {
+  subject_component_id Int      @id @default(autoincrement())
+  subject_id           Int
+  component_name       String         // IA / THEORY / PR / TW / OR
+  subcategory_name     String?        // ISE1 / ISE2 / ISE3 / IE
+  component_type       String         // HEAD / SUBHEAD
+  max_marks            Int
+  passing_marks        Int
+  grace_range          Int            @default(0)
+  subject              Subject        @relation(fields: [subject_id], references: [subject_id])
+
+  @@map("subject_component")
+}
+
+// MARKS MASTER
+model MarksMaster {
+  marks_id      Int              @id @default(autoincrement())
+  student_id    BigInt
+  subject_id    Int
+  exam_type     String
+  academic_year String
+  created_at    DateTime         @default(now())
+  student       Student          @relation(fields: [student_id], references: [student_id])
+  subject       Subject          @relation(fields: [subject_id], references: [subject_id])
+  components    MarksComponent[]
+
+  @@unique([student_id, subject_id, exam_type, academic_year])
+  @@map("marks_master")
+}
+
+// MARKS COMPONENTS (actual marks values)
+model MarksComponent {
+  marks_component_id Int      @id @default(autoincrement())
+  marks_id           Int
+  component_name     String
+  subcategory_name   String?
+  marks_obtained     Int
+  max_marks          Int
+  created_at         DateTime @default(now())
+  master MarksMaster @relation(fields: [marks_id], references: [marks_id])
+
+  @@map("marks_component")
+}
