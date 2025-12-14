@@ -1,0 +1,124 @@
+.form-wrapper {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  max-width: 1100px;
+  margin: 32px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.form-wrapper h2 {
+  margin-bottom: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-grid label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.form-grid button {
+  background: #2563eb;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-grid button:hover {
+  background: #1e40af;
+}
+.register-page {
+  padding: 24px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.register-page h2 {
+  margin-bottom: 20px;
+}
+
+.register-form {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 24px;
+}
+
+/* Full-width fields */
+.register-form textarea,
+.register-form button {
+  grid-column: span 2;
+}
+
+.register-form label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.register-form input,
+.register-form select,
+.register-form textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+  font-size: 14px;
+  width: 100%;
+}
+
+.register-form input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.register-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.register-form button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.register-form button:hover {
+  background: #1e40af;
+}

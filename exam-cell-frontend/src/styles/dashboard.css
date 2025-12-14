@@ -1,0 +1,38 @@
+.dashboard {
+  background: #ffffff;
+  min-height: calc(100vh - 72px);
+  padding: 40px 0;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 260px);
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  font-weight: 600;
+  color: #1e40af;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card.disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}

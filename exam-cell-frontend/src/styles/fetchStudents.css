@@ -1,0 +1,148 @@
+.fetch-page {
+  padding: 24px;
+  background: #f8fafc;
+}
+
+/* FILTERS */
+.filter-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.filter-grid input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+}
+
+.filter-box button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TABLE */
+.table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+  background: white;
+  border-radius: 12px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+thead th {
+  background: #1e40af;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* STICKY COLUMNS */
+.sticky-col {
+  position: sticky;
+  background: white;
+  z-index: 10;
+}
+
+thead .sticky-col {
+  background: #1e40af;
+  color: white;
+  z-index: 20;
+}
+
+/* COLUMN WIDTHS + LEFT OFFSETS */
+.col-id {
+  left: 0;
+  min-width: 70px;
+}
+
+.col-roll {
+  left: 70px;
+  min-width: 120px;
+}
+
+.col-prn {
+  left: 190px;
+  min-width: 200px;
+}
+
+.col-name {
+  left: 390px;
+  min-width: 220px;
+}
+
+/* ACTIONS */
+.actions-col {
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-delete {
+  padding: 6px 10px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+}
+.actions-col {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  padding: 6px 10px;
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #e0e7ff;
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  border: 1px solid #dc2626;
+  background: white;
+  color: #dc2626;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+}
