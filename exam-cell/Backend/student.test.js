@@ -21,3 +21,14 @@ test("malformed student IDs receive HTTP 400 before database access", async t =>
     assert.equal((await fetch(url, {method})).status, 400);
   }
 });
+
+test("student search rejects malformed and repeated filters", async t => {
+  const { once } = require("node:events");
+  const server = require("./src/app").listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const url = "http://127.0.0.1:" + server.address().port + "/api/students?";
+  for (const query of ["semester=nope", "branch=IT&branch=CS", "admission_year=2147483648"]) {
+    assert.equal((await fetch(url + query)).status, 400);
+  }
+});
