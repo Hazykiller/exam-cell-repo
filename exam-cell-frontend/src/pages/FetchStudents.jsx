@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/fetchStudents.css";
 
-const API_BASE = "http://localhost:3000/api/students";
+import { studentsUrl } from "../api";
 
 export default function FetchStudents() {
   const navigate = useNavigate();
@@ -32,7 +32,7 @@ export default function FetchStudents() {
     });
 
     try {
-      const res = await fetch(`${API_BASE}?${query.toString()}`);
+      const res = await fetch(`${studentsUrl}?${query.toString()}`);
       const json = await res.json();
       setStudents(json.data || []);
     } catch (e) {
@@ -46,7 +46,7 @@ export default function FetchStudents() {
     if (!window.confirm("Delete this student?")) return;
 
     try {
-      await fetch(`${API_BASE}/${id}`, { method: "DELETE" });
+      await fetch(`${studentsUrl}/${id}`, { method: "DELETE" });
       setStudents((prev) => prev.filter((s) => s.student_id !== id));
     } catch (e) {
       alert("Delete failed");

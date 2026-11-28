@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3000/api";
+import { studentsUrl } from "../api";
 
 import { useEffect, useState } from "react";
 import "../styles/studentForm.css";
@@ -48,7 +48,7 @@ export default function RegisterStudent() {
 const handleSubmit = async (e) => {
   e.preventDefault();
 try {
-  const res = await fetch("http://localhost:3000/api/students", {
+  const res = await fetch(studentsUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(form),

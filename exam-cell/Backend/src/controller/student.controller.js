@@ -129,37 +129,24 @@ exports.getStudentById = async (req, res) => {
 // GET STUDENTS WITH FILTERS (AND logic)
 exports.getStudentsByFilter = async (req, res) => {
   try {
-    const filters = {
-      admission_year:
-        req.query.admission_year?.trim()
-          ? Number(req.query.admission_year)
-          : undefined,
-
-      branch:
-        req.query.branch?.trim()
-          ? req.query.branch.trim()
-          : undefined,
-
-      semester:
-        req.query.semester?.trim()
-          ? Number(req.query.semester)
-          : undefined,
-
-      academic_year:
-        req.query.academic_year?.trim()
-          ? req.query.academic_year.trim()
-          : undefined,
-
-      prn_number:
-        req.query.prn_number?.trim()
-          ? req.query.prn_number.trim()
-          : undefined,
-
-      aadhar_id:
-        req.query.aadhar_id?.trim()
-          ? req.query.aadhar_id.trim()
-          : undefined,
-    };
+    const filters = {};
+    for (const field of ["admission_year", "branch", "semester", "academic_year", "prn_number", "aadhar_id"]) {
+      const raw = req.query[field];
+      if (raw === undefined) continue;
+      if (typeof raw !== "string") {
+        return res.status(400).json({ success: false, message: field + " requires one value" });
+      }
+      const value = raw.trim();
+      if (!value) continue;
+      if (field === "semester" || field === "admission_year") {
+        if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > 2147483647) {
+          return res.status(400).json({ success: false, message: field + " requires a positive integer" });
+        }
+        filters[field] = Number(value);
+      } else {
+        filters[field] = value;
+      }
+    }
 
     const students = await studentService.getStudentsByFilter(filters);
 
