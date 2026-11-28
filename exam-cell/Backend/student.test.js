@@ -10,3 +10,14 @@ test("rejects coerced identifiers and fractional semesters", () => {
   assert.ok(errors.some(error => error.includes("student_phone")));
   assert.ok(errors.some(error => error.includes("positive integer")));
 });
+
+test("malformed student IDs receive HTTP 400 before database access", async t => {
+  const { once } = require("node:events");
+  const server = require("./src/app").listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  for (const [method, id] of [["GET", "invalid"], ["PUT", "0"], ["DELETE", "9223372036854775808"]]) {
+    const url = "http://127.0.0.1:" + server.address().port + "/api/students/" + id;
+    assert.equal((await fetch(url, {method})).status, 400);
+  }
+});
