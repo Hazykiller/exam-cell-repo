@@ -1,5 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
+const prisma = require("../db/prisma");
 
 // CREATE STUDENT
 exports.createStudent = async (data) => {
@@ -51,10 +50,10 @@ exports.createStudent = async (data) => {
       religion,
       address,
       branch,
-      semester,
+      semester: Number(semester),
       division,
-      admission_year,
-      graduation_year,
+      admission_year: Number(admission_year),
+      graduation_year: Number(graduation_year),
       academic_year,
     },
   });
@@ -90,12 +89,13 @@ exports.updateStudent = async (id, data) => {
   for (const f of fields) {
     if (data[f] !== undefined) {
       updateData[f] =
-        f === "date_of_birth" ? new Date(data[f]) : data[f];
+        f === "date_of_birth" ? new Date(data[f]) :
+        ["semester", "admission_year", "graduation_year"].includes(f) ? Number(data[f]) : data[f];
     }
   }
 
   return await prisma.student.update({
-    where: { student_id: Number(id) },
+    where: { student_id: BigInt(id) },
     data: updateData,
   });
 };
@@ -103,14 +103,14 @@ exports.updateStudent = async (id, data) => {
 // DELETE STUDENT
 exports.deleteStudent = async (id) => {
   return await prisma.student.delete({
-    where: { student_id: Number(id) },
+    where: { student_id: BigInt(id) },
   });
 };
 
 // GET STUDENT BY ID
 exports.getStudentById = async (id) => {
   return await prisma.student.findUnique({
-    where: { student_id: Number(id) },
+    where: { student_id: BigInt(id) },
   });
 };
 

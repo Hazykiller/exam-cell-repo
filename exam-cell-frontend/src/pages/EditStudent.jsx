@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import "../styles/studentForm.css";
 
 
-const API_BASE = "http://localhost:3000/api/students";
+import { studentsUrl } from "../api";
 
 export default function EditStudent() {
   const { id } = useParams();
@@ -13,7 +13,7 @@ export default function EditStudent() {
   const [form, setForm] = useState({});
 
   useEffect(() => {
-    fetch(`${API_BASE}/${id}`)
+    fetch(`${studentsUrl}/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setForm({
@@ -36,7 +36,7 @@ export default function EditStudent() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const res = await fetch(`${API_BASE}/${id}`, {
+    const res = await fetch(`${studentsUrl}/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),

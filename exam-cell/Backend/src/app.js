@@ -29,10 +29,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: 'Something went wrong!', error: process.env.NODE_ENV === 'development' ? err.message : undefined });
 });
 
-app.listen(port, () => { 
-    console.log(`Server is running on port ${port}`);
-    console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-});
+if (require.main === module) {
+  app.listen(port, process.env.HOST || "127.0.0.1", () => {
+    console.log("Exam Cell API listening on port " + port);
+  });
+}
+module.exports = app;
 
 BigInt.prototype.toJSON = function () {
   return this.toString();
