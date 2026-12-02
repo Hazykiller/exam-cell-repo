@@ -31,3 +31,12 @@ jobs:
           cd ../../exam-cell-frontend
           npm ci
           npm run build
+      - name: Smoke-test the backend container
+        run: |
+          docker build -f exam-cell/Backend/dockerfile -t exam-cell-api exam-cell/Backend
+          docker run -d --name exam-cell-api --add-host=host.docker.internal:host-gateway \
+            -e DATABASE_URL=postgresql://postgres:fixture@host.docker.internal:5432/postgres \
+            -p 127.0.0.1:3300:3000 exam-cell-api
+          trap 'docker logs exam-cell-api; docker rm -f exam-cell-api' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3300/
+          curl --fail http://127.0.0.1:3300/api/students
